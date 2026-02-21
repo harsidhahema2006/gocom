@@ -1,0 +1,40 @@
+import { Play } from "lucide-react";
+import { Button } from "./ui/button";
+import logo from "@/assets/logo.svg";
+import { useState } from "react";
+
+interface HeaderProps {
+  onRun: () => void;
+  isRunning: boolean;
+  code: string;
+  language: string;
+  output: string;
+}
+
+const Header = ({ onRun, isRunning }: HeaderProps) => {
+  return (
+    <header className="h-16 border-b border-border bg-card flex items-center px-6 gap-6">
+      <div className="flex items-center gap-3">
+        <img src={logo} alt="GoCom Logo" className="w-10 h-10 glow-cyan" />
+        <h1 className="text-2xl font-bold glow-text-cyan">
+          Go<span className="text-secondary glow-text-purple">Com</span>
+        </h1>
+      </div>
+
+      <div className="flex-1" />
+
+      <div className="flex items-center gap-2">
+        <Button
+          className="gap-2 bg-gradient-to-r from-primary to-secondary glow-cyan"
+          onClick={onRun}
+          disabled={isRunning}
+        >
+          <Play className="w-4 h-4" />
+          {isRunning ? "Running..." : "Run Code"}
+        </Button>
+      </div>
+    </header>
+  );
+};
+
+export default Header;
