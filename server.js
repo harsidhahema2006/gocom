@@ -67,6 +67,26 @@ app.post('/api/ai-simulate', async (req, res) => {
     }
 });
 
+// Proxy route for Piston code execution
+app.post('/api/execute-code', async (req, res) => {
+    try {
+        const response = await fetch('https://emkc.org/api/v2/piston/execute', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(req.body),
+        });
+
+        const text = await response.text();
+        // Proxy status and body back to the client
+        res.status(response.status).send(text);
+    } catch (error) {
+        console.error('Error in /api/execute-code:', error);
+        res.status(500).json({ error: 'Internal server error' });
+    }
+});
+
 // Serve frontend in production
 const distPath = path.join(__dirname, 'dist');
 app.use(express.static(distPath));

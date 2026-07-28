@@ -19,9 +19,8 @@ export default defineConfig(({ mode }: { mode: string }) => ({
         changeOrigin: true,
       },
       "/api/execute-code": {
-        target: "https://emkc.org",
+        target: "http://localhost:5000",
         changeOrigin: true,
-        rewrite: (path) => path.replace(/^\/api\/execute-code/, "/api/v2/piston/execute"),
       },
     },
   },

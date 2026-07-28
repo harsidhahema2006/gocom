@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import * as monaco from "monaco-editor";
+import "monaco-editor/min/vs/editor/editor.main.css";
 import LanguageSelector from "./LanguageSelector";
 
 type CodeEditorProps = {
@@ -16,7 +17,6 @@ const CodeEditor = ({ language, onLanguageChange, code, onCodeChange }: CodeEdit
   useEffect(() => {
     if (!editorRef.current) return;
 
-    // Create Monaco editor
     const editor = monaco.editor.create(editorRef.current, {
       value: code,
       language: language === "cpp" ? "cpp" : language,
@@ -26,11 +26,22 @@ const CodeEditor = ({ language, onLanguageChange, code, onCodeChange }: CodeEdit
       minimap: { enabled: false },
       scrollBeyondLastLine: false,
       padding: { top: 16, bottom: 16 },
+      lineNumbers: "on",
+      wordWrap: "on",
+      contextmenu: true,
+      mouseWheelZoom: true,
+      smoothScrolling: true,
+      cursorBlinking: "blink",
+      cursorStyle: "line",
+      selectionHighlight: true,
+      renderWhitespace: "boundary",
+      useTabStops: true,
+      tabCompletion: "on",
+      readOnly: false,
     });
 
     monacoEditorRef.current = editor;
 
-    // Listen for content changes
     editor.onDidChangeModelContent(() => {
       onCodeChange(editor.getValue());
     });
@@ -41,7 +52,6 @@ const CodeEditor = ({ language, onLanguageChange, code, onCodeChange }: CodeEdit
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Update language when it changes
   useEffect(() => {
     if (monacoEditorRef.current) {
       const model = monacoEditorRef.current.getModel();
@@ -51,7 +61,6 @@ const CodeEditor = ({ language, onLanguageChange, code, onCodeChange }: CodeEdit
     }
   }, [language]);
 
-  // Update value when it changes externally (e.g. boilerplate switch)
   useEffect(() => {
     if (monacoEditorRef.current) {
       if (monacoEditorRef.current.getValue() !== code) {
@@ -66,7 +75,7 @@ const CodeEditor = ({ language, onLanguageChange, code, onCodeChange }: CodeEdit
         <LanguageSelector selectedLanguage={language} onLanguageChange={onLanguageChange} />
         <span className="text-sm text-muted-foreground">editor.{language}</span>
       </div>
-      <div ref={editorRef} className="flex-1" />
+      <div ref={editorRef} tabIndex={0} className="flex-1 min-h-0" style={{ position: 'relative', width: '100%', height: '100%' }} />
     </div>
   );
 };

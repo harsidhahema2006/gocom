@@ -69,6 +69,15 @@ const Carousel = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivEl
 
     const handleKeyDown = React.useCallback(
       (event: React.KeyboardEvent<HTMLDivElement>) => {
+        try {
+          const target = event.target as HTMLElement | null;
+          if (target && typeof target.closest === "function" && target.closest('.monaco-editor')) {
+            return;
+          }
+        } catch (e) {
+          // ignore
+        }
+
         if (event.key === "ArrowLeft") {
           event.preventDefault();
           scrollPrev();
